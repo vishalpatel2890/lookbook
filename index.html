@@ -1,0 +1,2385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pipecrawl · Design Direction Lookbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Söhne&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ LOOKBOOK CHROME ============ */
+  :root {
+    --chrome-bg: #0b0b0c;
+    --chrome-fg: #f4f4f5;
+    --chrome-dim: #9ca3af;
+    --chrome-border: #27272a;
+    --chrome-accent: #f4f4f5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0a0a0a;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+  body.lock { overflow: hidden; }
+  .chrome {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(11,11,12,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--chrome-border);
+    color: var(--chrome-fg);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .chrome-inner {
+    display: flex; align-items: center; gap: 24px;
+    padding: 10px 20px;
+    max-width: 1600px; margin: 0 auto;
+  }
+  .chrome-brand {
+    display: flex; align-items: baseline; gap: 10px;
+    flex-shrink: 0;
+  }
+  .chrome-brand-mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em;
+    color: var(--chrome-dim); text-transform: uppercase;
+  }
+  .chrome-brand-name {
+    font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+  }
+  .chrome-divider {
+    width: 1px; height: 16px; background: var(--chrome-border);
+  }
+  .chrome-tabs {
+    display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto;
+  }
+  .chrome-tabs::-webkit-scrollbar { height: 0; }
+  .chrome-tab {
+    border: 0; background: transparent; color: var(--chrome-dim);
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    padding: 8px 12px; border-radius: 6px;
+    cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+    transition: color .15s, background .15s;
+  }
+  .chrome-tab:hover { color: var(--chrome-fg); background: rgba(255,255,255,0.04); }
+  .chrome-tab.active { color: #09090b; background: var(--chrome-fg); }
+  .chrome-tab-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: .7; }
+  .chrome-keys {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--chrome-dim);
+    flex-shrink: 0;
+  }
+  .chrome-key {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px; padding: 0 5px;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--chrome-border);
+    border-radius: 4px; font-size: 10px;
+  }
+  @media (max-width: 900px) {
+    .chrome-keys { display: none; }
+    .chrome-tab { font-size: 11px; padding: 6px 10px; }
+  }
+
+  /* Direction wrapper */
+  .stage {
+    padding-top: 56px;
+  }
+  .direction {
+    display: none;
+    animation: fade .25s ease;
+  }
+  .direction.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Direction info banner */
+  .dir-banner {
+    background: #0e0e10;
+    border-bottom: 1px solid #1f1f23;
+    padding: 18px 24px;
+    color: #e4e4e7;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .dir-banner-row {
+    max-width: 1600px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+  }
+  .dir-banner-meta {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .dir-banner-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.14em; color: #71717a; text-transform: uppercase;
+  }
+  .dir-banner-title {
+    font-size: 18px; font-weight: 600; letter-spacing: -0.015em;
+  }
+  .dir-banner-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border: 1px solid #27272a; border-radius: 999px;
+    font-size: 11px; color: #a1a1aa;
+  }
+  .dir-banner-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: #71717a; }
+  .dir-banner-palette {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dir-banner-palette span {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .dir-banner-desc {
+    color: #a1a1aa; font-size: 13px; max-width: 720px; line-height: 1.55;
+  }
+
+  /* ===================================================================== */
+  /* DIRECTION 01 — OPERATOR'S TERMINAL                                     */
+  /* ===================================================================== */
+  .dir-terminal {
+    --t-bg: #0a0e14;
+    --t-surface: #0f141c;
+    --t-surface-2: #131923;
+    --t-border: #1c2333;
+    --t-border-2: #2a3447;
+    --t-ink: #e6edf7;
+    --t-muted: #8a97b0;
+    --t-dim: #5b6679;
+    --t-accent: #5eead4;
+    --t-accent-2: #38bdf8;
+    --t-danger: #f87171;
+    --t-warn: #fbbf24;
+    --t-good: #34d399;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--t-bg);
+    color: var(--t-ink);
+  }
+  .dir-terminal .t-shell { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .dir-terminal .t-nav {
+    border-bottom: 1px solid var(--t-border);
+    background: linear-gradient(180deg, rgba(94,234,212,0.04), transparent);
+  }
+  .dir-terminal .t-nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 16px 32px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .dir-terminal .t-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .dir-terminal .t-logo-mark {
+    width: 24px; height: 24px; border-radius: 4px;
+    background: linear-gradient(135deg, var(--t-accent), var(--t-accent-2));
+    position: relative;
+  }
+  .dir-terminal .t-logo-mark::after {
+    content: ''; position: absolute; inset: 6px;
+    border: 1.5px solid var(--t-bg); border-radius: 2px;
+  }
+  .dir-terminal .t-nav-links {
+    display: flex; gap: 28px; font-size: 13px; color: var(--t-muted);
+  }
+  .dir-terminal .t-nav-links a { color: inherit; text-decoration: none; }
+  .dir-terminal .t-nav-links a:hover { color: var(--t-ink); }
+  .dir-terminal .t-nav-cta { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .dir-terminal .t-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--t-muted);
+  }
+  .dir-terminal .t-status::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--t-good); box-shadow: 0 0 8px var(--t-good);
+  }
+  .dir-terminal .t-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 500;
+    text-decoration: none; font-family: inherit; border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .dir-terminal .t-btn-primary {
+    background: var(--t-accent); color: #042f2e;
+  }
+  .dir-terminal .t-btn-primary:hover { background: #7df3df; }
+  .dir-terminal .t-btn-ghost {
+    background: transparent; color: var(--t-ink); border-color: var(--t-border-2);
+  }
+
+  /* Terminal hero */
+  .dir-terminal .t-hero {
+    padding: 80px 0 120px;
+    position: relative;
+    background:
+      radial-gradient(800px 400px at 20% 0%, rgba(56,189,248,0.06), transparent 60%),
+      radial-gradient(700px 380px at 80% 30%, rgba(94,234,212,0.05), transparent 65%);
+  }
+  .dir-terminal .t-hero-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center;
+  }
+  @media (max-width: 980px) { .dir-terminal .t-hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .dir-terminal .t-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--t-accent); letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 10px; border: 1px solid rgba(94,234,212,0.25);
+    border-radius: 999px; background: rgba(94,234,212,0.05);
+  }
+  .dir-terminal .t-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--t-accent);
+    box-shadow: 0 0 8px var(--t-accent);
+  }
+  .dir-terminal h1.t-headline {
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.02; letter-spacing: -0.035em;
+    margin: 24px 0 20px; font-weight: 600;
+  }
+  .dir-terminal h1.t-headline .strike {
+    position: relative; display: inline-block; color: var(--t-muted);
+  }
+  .dir-terminal h1.t-headline .strike::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 54%;
+    height: 2px; background: var(--t-danger); transform: rotate(-2deg);
+  }
+  .dir-terminal h1.t-headline em {
+    font-style: normal; color: var(--t-accent); font-family: inherit;
+  }
+  .dir-terminal .t-sub {
+    font-size: 18px; line-height: 1.55; color: var(--t-muted); max-width: 540px;
+  }
+  .dir-terminal .t-hero-cta {
+    margin-top: 36px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .dir-terminal .t-trust-row {
+    margin-top: 56px; display: flex; gap: 28px; align-items: center; color: var(--t-dim);
+    font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .dir-terminal .t-trust-row span { display: inline-flex; gap: 8px; align-items: center; }
+
+  /* Terminal hero visual: pipeline inspection panel */
+  .dir-terminal .t-panel {
+    background: var(--t-surface);
+    border: 1px solid var(--t-border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+      0 60px 120px -40px rgba(0,0,0,0.6),
+      0 0 0 1px rgba(94,234,212,0.04);
+  }
+  .dir-terminal .t-panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-bottom: 1px solid var(--t-border);
+    background: rgba(255,255,255,0.02);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--t-muted);
+  }
+  .dir-terminal .t-panel-head .dots {
+    display: flex; gap: 6px;
+  }
+  .dir-terminal .t-panel-head .dots span {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--t-border-2);
+  }
+  .dir-terminal .t-panel-body { padding: 18px; }
+  .dir-terminal .t-line {
+    display: grid; grid-template-columns: 22px 1fr auto auto; gap: 12px;
+    align-items: center; padding: 10px 4px;
+    border-bottom: 1px dashed var(--t-border);
+    font-size: 13px;
+  }
+  .dir-terminal .t-line:last-child { border-bottom: 0; }
+  .dir-terminal .t-line .id {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--t-dim);
+  }
+  .dir-terminal .t-line .deal { color: var(--t-ink); font-weight: 500; }
+  .dir-terminal .t-line .deal small { display: block; color: var(--t-muted); font-weight: 400; font-size: 11px; margin-top: 2px; }
+  .dir-terminal .t-line .amt {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--t-muted);
+  }
+  .dir-terminal .t-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-terminal .t-tag.good { background: rgba(52,211,153,0.1); color: var(--t-good); }
+  .dir-terminal .t-tag.warn { background: rgba(251,191,36,0.1); color: var(--t-warn); }
+  .dir-terminal .t-tag.bad  { background: rgba(248,113,113,0.1); color: var(--t-danger); }
+  .dir-terminal .t-panel-foot {
+    border-top: 1px solid var(--t-border); padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--t-muted);
+  }
+  .dir-terminal .t-panel-foot strong { color: var(--t-accent); font-weight: 600; }
+
+  /* Terminal: how it works */
+  .dir-terminal .t-section {
+    padding: 80px 0; border-top: 1px solid var(--t-border);
+  }
+  .dir-terminal .t-section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+  .dir-terminal .t-section-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--t-accent); letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .dir-terminal .t-section-title {
+    font-size: 36px; letter-spacing: -0.02em; margin: 6px 0 0;
+    font-weight: 600; max-width: 600px; line-height: 1.1;
+  }
+  .dir-terminal .t-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  @media (max-width: 900px) { .dir-terminal .t-steps { grid-template-columns: 1fr; } }
+  .dir-terminal .t-step {
+    border: 1px solid var(--t-border); background: var(--t-surface);
+    padding: 28px; border-radius: 12px;
+  }
+  .dir-terminal .t-step-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--t-accent);
+    letter-spacing: 0.1em;
+  }
+  .dir-terminal .t-step h3 {
+    font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin: 16px 0 10px;
+  }
+  .dir-terminal .t-step p { color: var(--t-muted); font-size: 14px; line-height: 1.55; margin: 0; }
+
+  /* Terminal comparison */
+  .dir-terminal .t-compare {
+    border: 1px solid var(--t-border); border-radius: 14px; overflow: hidden;
+    background: var(--t-surface);
+  }
+  .dir-terminal .t-compare-head, .dir-terminal .t-compare-row {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .dir-terminal .t-compare-head > div, .dir-terminal .t-compare-row > div {
+    padding: 18px 20px; border-bottom: 1px solid var(--t-border);
+    font-size: 14px;
+  }
+  .dir-terminal .t-compare-head > div {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+    color: var(--t-muted); text-transform: uppercase;
+    background: rgba(255,255,255,0.02);
+  }
+  .dir-terminal .t-compare-head > div:nth-child(3) {
+    color: var(--t-accent);
+  }
+  .dir-terminal .t-compare-row > div:first-child { color: var(--t-muted); }
+  .dir-terminal .t-compare-row > div:nth-child(2) { color: var(--t-ink); }
+  .dir-terminal .t-compare-row > div:nth-child(3) { color: var(--t-accent); font-weight: 500; }
+  .dir-terminal .t-compare-row:last-child > div { border-bottom: 0; }
+  .dir-terminal .t-compare-total > div {
+    background: rgba(94,234,212,0.06); font-weight: 600; font-size: 16px;
+  }
+  .dir-terminal .t-compare-total > div:nth-child(2) {
+    color: var(--t-danger);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-terminal .t-compare-total > div:nth-child(3) {
+    color: var(--t-accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Terminal CTA */
+  .dir-terminal .t-cta {
+    padding: 90px 0; border-top: 1px solid var(--t-border);
+    background:
+      radial-gradient(600px 280px at 50% 0%, rgba(94,234,212,0.08), transparent 60%);
+    text-align: center;
+  }
+  .dir-terminal .t-cta h2 {
+    font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.02em; line-height: 1.05;
+    font-weight: 600; margin: 0 0 18px;
+  }
+  .dir-terminal .t-cta p { color: var(--t-muted); font-size: 17px; max-width: 560px; margin: 0 auto 36px; line-height: 1.55; }
+  .dir-terminal .t-footer {
+    border-top: 1px solid var(--t-border); padding: 30px 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--t-dim);
+  }
+  .dir-terminal .t-footer-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1280px; margin: 0 auto; padding: 0 32px; flex-wrap: wrap; gap: 12px; }
+
+
+  /* ===================================================================== */
+  /* DIRECTION 02 — EDITORIAL CONFIDENCE                                    */
+  /* ===================================================================== */
+  .dir-editorial {
+    --e-bg: #f7f3ec;
+    --e-bg-2: #ffffff;
+    --e-ink: #0e0e0c;
+    --e-sub: #4a4945;
+    --e-rule: #d8d2c4;
+    --e-accent: #9d2918;
+    --e-accent-soft: #f0e3df;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--e-ink);
+    background: var(--e-bg);
+  }
+  .dir-editorial .e-shell { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .dir-editorial .e-nav {
+    padding: 22px 32px; border-bottom: 1px solid var(--e-rule);
+    display: flex; align-items: center; gap: 32px;
+    max-width: 1180px; margin: 0 auto;
+  }
+  .dir-editorial .e-logo {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .dir-editorial .e-logo sup {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--e-accent);
+    margin-left: 2px; vertical-align: super;
+  }
+  .dir-editorial .e-nav-links { display: flex; gap: 30px; font-size: 13px; color: var(--e-sub); }
+  .dir-editorial .e-nav-links a { color: inherit; text-decoration: none; }
+  .dir-editorial .e-nav-links a:hover { color: var(--e-ink); }
+  .dir-editorial .e-nav-cta { margin-left: auto; }
+  .dir-editorial .e-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 11px 20px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    text-decoration: none; font-family: inherit; border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .dir-editorial .e-btn-primary { background: var(--e-ink); color: var(--e-bg); }
+  .dir-editorial .e-btn-primary:hover { background: #1f1d18; }
+  .dir-editorial .e-btn-ghost { background: transparent; color: var(--e-ink); border-color: var(--e-ink); }
+
+  .dir-editorial .e-hero { padding: 80px 0 100px; }
+  .dir-editorial .e-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--e-accent);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .dir-editorial .e-kicker::before, .dir-editorial .e-kicker::after {
+    content: ''; height: 1px; flex: 0 0 24px; background: var(--e-accent);
+  }
+  .dir-editorial h1.e-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(48px, 7.4vw, 104px);
+    line-height: 0.97; letter-spacing: -0.035em;
+    margin: 28px 0 28px; max-width: 1000px;
+  }
+  .dir-editorial h1.e-headline em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--e-accent);
+  }
+  .dir-editorial .e-deck {
+    font-size: 20px; line-height: 1.55; color: var(--e-sub); max-width: 660px;
+    border-left: 2px solid var(--e-accent); padding-left: 22px;
+  }
+  .dir-editorial .e-hero-cta { margin-top: 44px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .dir-editorial .e-meta-row {
+    margin-top: 70px;
+    border-top: 1px solid var(--e-rule); border-bottom: 1px solid var(--e-rule);
+    padding: 20px 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    font-size: 12px; color: var(--e-sub);
+  }
+  @media (max-width: 720px) { .dir-editorial .e-meta-row { grid-template-columns: repeat(2, 1fr); } }
+  .dir-editorial .e-meta-row > div small {
+    display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; color: var(--e-accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .dir-editorial .e-meta-row > div strong {
+    font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; color: var(--e-ink); letter-spacing: -0.01em;
+  }
+
+  /* Editorial: argument section */
+  .dir-editorial .e-argument { padding: 90px 0; border-top: 1px solid var(--e-rule); }
+  .dir-editorial .e-section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--e-accent);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .dir-editorial .e-argument h2 {
+    font-family: 'Fraunces', serif; font-weight: 500;
+    font-size: clamp(34px, 4.5vw, 56px); line-height: 1.05; letter-spacing: -0.025em;
+    margin: 0 0 50px; max-width: 880px;
+  }
+  .dir-editorial .e-argument h2 em {
+    font-family: 'Instrument Serif', serif; font-style: italic; color: var(--e-accent); font-weight: 400;
+  }
+  .dir-editorial .e-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+  @media (max-width: 900px) { .dir-editorial .e-cols { grid-template-columns: 1fr; gap: 32px; } }
+  .dir-editorial .e-col h3 {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .dir-editorial .e-col p { font-size: 15px; line-height: 1.65; color: var(--e-sub); margin: 0; }
+  .dir-editorial .e-col-num {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 56px; line-height: 1; color: var(--e-accent); font-weight: 400;
+    display: block; margin-bottom: 16px;
+  }
+
+  /* Editorial comparison: receipt-like */
+  .dir-editorial .e-compare-section { padding: 90px 0; border-top: 1px solid var(--e-rule); }
+  .dir-editorial .e-receipt {
+    background: var(--e-bg-2); border: 1px solid var(--e-rule);
+    padding: 50px 60px; max-width: 820px; margin: 0 auto;
+    box-shadow: 0 24px 60px -30px rgba(20,15,10,0.12);
+  }
+  @media (max-width: 720px) { .dir-editorial .e-receipt { padding: 32px 24px; } }
+  .dir-editorial .e-receipt-title {
+    font-family: 'Fraunces', serif; font-weight: 500; font-size: 28px; letter-spacing: -0.02em;
+    margin: 0 0 4px;
+  }
+  .dir-editorial .e-receipt-sub {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--e-sub);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px;
+    padding-bottom: 18px; border-bottom: 1px dashed var(--e-rule);
+  }
+  .dir-editorial .e-receipt-line {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 12px 0; gap: 12px;
+    border-bottom: 1px dashed var(--e-rule);
+  }
+  .dir-editorial .e-receipt-line .lbl {
+    font-size: 15px;
+  }
+  .dir-editorial .e-receipt-line .lbl small {
+    display: block; font-size: 12px; color: var(--e-sub); margin-top: 2px;
+  }
+  .dir-editorial .e-receipt-line .amt {
+    font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500;
+    white-space: nowrap;
+  }
+  .dir-editorial .e-receipt-line.total {
+    margin-top: 14px; padding-top: 20px;
+    border-top: 2px solid var(--e-ink); border-bottom: 0;
+  }
+  .dir-editorial .e-receipt-line.total .lbl { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; }
+  .dir-editorial .e-receipt-line.total .amt { font-size: 26px; font-weight: 600; }
+  .dir-editorial .e-receipt-line.total.rent .amt { color: var(--e-accent); }
+  .dir-editorial .e-receipt-line.total.own .amt { color: #0a4f2f; }
+  .dir-editorial .e-receipt-split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    margin: 32px -60px -50px;
+  }
+  @media (max-width: 720px) { .dir-editorial .e-receipt-split { margin: 32px -24px -32px; } }
+  .dir-editorial .e-receipt-split > div { padding: 30px; }
+  .dir-editorial .e-receipt-split > div:first-child {
+    background: var(--e-accent-soft);
+    border-right: 1px dashed var(--e-rule);
+  }
+  .dir-editorial .e-receipt-split > div:last-child {
+    background: #e8f1ea;
+  }
+  .dir-editorial .e-receipt-split small {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 8px;
+    color: var(--e-sub);
+  }
+  .dir-editorial .e-receipt-split strong {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .dir-editorial .e-quote-section { padding: 100px 0; border-top: 1px solid var(--e-rule); text-align: center; }
+  .dir-editorial .e-quote {
+    font-family: 'Instrument Serif', serif; font-style: italic;
+    font-size: clamp(28px, 4vw, 44px); line-height: 1.2; letter-spacing: -0.015em;
+    max-width: 880px; margin: 0 auto 24px; font-weight: 400;
+  }
+  .dir-editorial .e-quote-attrib {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--e-sub);
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .dir-editorial .e-footer {
+    padding: 40px 32px; border-top: 1px solid var(--e-rule);
+    display: flex; justify-content: space-between; max-width: 1180px; margin: 0 auto;
+    font-size: 12px; color: var(--e-sub); flex-wrap: wrap; gap: 12px;
+  }
+
+
+  /* ===================================================================== */
+  /* DIRECTION 03 — SCHEMATIC / INSPECTION                                  */
+  /* ===================================================================== */
+  .dir-schematic {
+    --s-bg: #f1ede3;
+    --s-paper: #fbf9f3;
+    --s-ink: #0d1117;
+    --s-sub: #404853;
+    --s-rule: #c9c2af;
+    --s-rule-2: #92897a;
+    --s-blue: #0c4a6e;
+    --s-blue-2: #075985;
+    --s-rust: #b94517;
+    --s-stamp: #92400e;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--s-bg);
+    color: var(--s-ink);
+    background-image:
+      linear-gradient(rgba(146,137,122,0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(146,137,122,0.10) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+  .dir-schematic .s-shell { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .dir-schematic .s-nav {
+    border-bottom: 1px solid var(--s-rule-2);
+    background: var(--s-paper);
+  }
+  .dir-schematic .s-nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 14px 32px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .dir-schematic .s-logo {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .dir-schematic .s-logo svg { display: block; }
+  .dir-schematic .s-spec {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--s-sub);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-left: 1px solid var(--s-rule-2); padding-left: 16px;
+  }
+  .dir-schematic .s-nav-links { display: flex; gap: 26px; font-size: 13px; color: var(--s-sub); margin-left: auto; }
+  .dir-schematic .s-nav-links a { color: inherit; text-decoration: none; }
+  .dir-schematic .s-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; font-size: 13px; font-weight: 500;
+    text-decoration: none; font-family: inherit; border: 1.5px solid var(--s-ink);
+    cursor: pointer; background: var(--s-paper); color: var(--s-ink);
+    box-shadow: 3px 3px 0 var(--s-ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .dir-schematic .s-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--s-ink); }
+  .dir-schematic .s-btn-primary { background: var(--s-rust); color: #fbf9f3; border-color: var(--s-rust); box-shadow: 3px 3px 0 var(--s-ink); }
+
+  /* Schematic hero */
+  .dir-schematic .s-hero { padding: 60px 0 80px; }
+  .dir-schematic .s-hero-stamp {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 2px solid var(--s-stamp); color: var(--s-stamp);
+    padding: 6px 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    transform: rotate(-1.5deg); background: rgba(146,64,14,0.06);
+  }
+  .dir-schematic .s-hero-grid {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center;
+    margin-top: 28px;
+  }
+  @media (max-width: 980px) { .dir-schematic .s-hero-grid { grid-template-columns: 1fr; } }
+  .dir-schematic h1.s-headline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.03em;
+    margin: 18px 0 22px; font-weight: 600;
+  }
+  .dir-schematic h1.s-headline u {
+    text-decoration: none; background-image: linear-gradient(transparent 64%, var(--s-rust) 64%, var(--s-rust) 78%, transparent 78%);
+  }
+  .dir-schematic .s-sub {
+    font-size: 17px; line-height: 1.55; color: var(--s-sub); max-width: 520px;
+  }
+  .dir-schematic .s-hero-cta { margin-top: 32px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .dir-schematic .s-spec-row {
+    margin-top: 50px; display: flex; gap: 28px; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--s-sub);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .dir-schematic .s-spec-row span { padding-left: 12px; border-left: 2px solid var(--s-rust); }
+
+  /* Schematic visual — blueprint inspection drawing */
+  .dir-schematic .s-blueprint {
+    background: var(--s-paper);
+    border: 1.5px solid var(--s-ink);
+    box-shadow: 8px 8px 0 var(--s-ink);
+    padding: 24px; position: relative;
+  }
+  .dir-schematic .s-blueprint-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid var(--s-rule-2); padding-bottom: 12px; margin-bottom: 18px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--s-sub);
+  }
+  .dir-schematic .s-blueprint-head strong { font-size: 14px; color: var(--s-ink); display: block; letter-spacing: 0; text-transform: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+  .dir-schematic .s-blueprint svg { width: 100%; height: auto; display: block; }
+  .dir-schematic .s-blueprint-foot {
+    border-top: 1px dashed var(--s-rule-2); margin-top: 16px; padding-top: 14px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--s-sub);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .dir-schematic .s-blueprint-foot strong { display: block; color: var(--s-ink); font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; margin-top: 4px; }
+
+  /* Schematic process */
+  .dir-schematic .s-section {
+    padding: 80px 0; border-top: 1.5px solid var(--s-ink);
+    background: var(--s-paper);
+  }
+  .dir-schematic .s-section-head {
+    display: flex; align-items: end; justify-content: space-between; margin-bottom: 50px; flex-wrap: wrap; gap: 20px;
+    border-bottom: 1.5px solid var(--s-ink); padding-bottom: 18px;
+  }
+  .dir-schematic .s-section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--s-rust);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .dir-schematic .s-section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px; letter-spacing: -0.02em; margin: 6px 0 0; font-weight: 600;
+  }
+  .dir-schematic .s-process {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border: 1.5px solid var(--s-ink);
+  }
+  @media (max-width: 900px) { .dir-schematic .s-process { grid-template-columns: 1fr; } }
+  .dir-schematic .s-process-step {
+    padding: 28px; border-right: 1.5px dashed var(--s-rule-2);
+    position: relative;
+  }
+  .dir-schematic .s-process-step:last-child { border-right: 0; }
+  @media (max-width: 900px) { .dir-schematic .s-process-step { border-right: 0; border-bottom: 1.5px dashed var(--s-rule-2); } }
+  .dir-schematic .s-process-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border: 1.5px solid var(--s-ink);
+    font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px;
+    background: var(--s-rust); color: var(--s-paper);
+  }
+  .dir-schematic .s-process-step h3 {
+    font-family: 'Space Grotesk', sans-serif; font-size: 22px; letter-spacing: -0.01em;
+    margin: 18px 0 10px; font-weight: 600;
+  }
+  .dir-schematic .s-process-step p { color: var(--s-sub); font-size: 14px; line-height: 1.55; margin: 0; }
+  .dir-schematic .s-process-step .stamp {
+    position: absolute; top: 18px; right: 18px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--s-stamp);
+    border: 1px dashed var(--s-stamp); padding: 3px 8px; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* Schematic comparison */
+  .dir-schematic .s-compare {
+    border: 1.5px solid var(--s-ink); background: var(--s-paper);
+  }
+  .dir-schematic .s-compare-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; }
+  .dir-schematic .s-compare-row > div { padding: 18px 22px; border-bottom: 1px dashed var(--s-rule-2); font-size: 14px; }
+  .dir-schematic .s-compare-row > div:not(:last-child) { border-right: 1px dashed var(--s-rule-2); }
+  .dir-schematic .s-compare-row.head > div {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--s-ink);
+    background: var(--s-bg); border-bottom: 1.5px solid var(--s-ink); font-weight: 600;
+  }
+  .dir-schematic .s-compare-row.head > div:nth-child(3) {
+    background: var(--s-rust); color: var(--s-paper);
+  }
+  .dir-schematic .s-compare-row > div:nth-child(2) {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-schematic .s-compare-row > div:nth-child(3) {
+    font-family: 'JetBrains Mono', monospace; font-weight: 600;
+  }
+  .dir-schematic .s-compare-row.total > div {
+    background: var(--s-ink); color: var(--s-paper);
+    border-bottom: 0; font-size: 16px; font-weight: 600;
+  }
+  .dir-schematic .s-compare-row.total > div:nth-child(2) { color: #fda4af; }
+  .dir-schematic .s-compare-row.total > div:nth-child(3) { color: #6ee7b7; }
+
+  /* Schematic CTA */
+  .dir-schematic .s-cta {
+    padding: 80px 0; background: var(--s-ink); color: var(--s-paper);
+  }
+  .dir-schematic .s-cta-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
+  }
+  @media (max-width: 900px) { .dir-schematic .s-cta-inner { grid-template-columns: 1fr; } }
+  .dir-schematic .s-cta h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.02em; line-height: 1.05;
+    margin: 0 0 14px; font-weight: 600;
+  }
+  .dir-schematic .s-cta p { color: #d4cebc; font-size: 17px; line-height: 1.55; margin: 0; }
+  .dir-schematic .s-cta-actions { display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap; }
+  @media (max-width: 900px) { .dir-schematic .s-cta-actions { justify-content: flex-start; } }
+  .dir-schematic .s-cta .s-btn { background: var(--s-paper); color: var(--s-ink); box-shadow: 4px 4px 0 var(--s-rust); border-color: var(--s-paper); }
+  .dir-schematic .s-cta .s-btn-ghost { background: transparent; color: var(--s-paper); border-color: var(--s-paper); box-shadow: 4px 4px 0 transparent; }
+
+  .dir-schematic .s-footer {
+    padding: 22px 32px; max-width: 1280px; margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--s-sub);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+
+  /* ===================================================================== */
+  /* DIRECTION 04 — QUIET INFRASTRUCTURE                                    */
+  /* ===================================================================== */
+  .dir-infra {
+    --i-bg: #ffffff;
+    --i-bg-soft: #fafafa;
+    --i-surface: #ffffff;
+    --i-border: #ececef;
+    --i-border-2: #d4d4d8;
+    --i-ink: #0a0a0a;
+    --i-sub: #52525b;
+    --i-dim: #71717a;
+    --i-accent: #4f46e5;
+    --i-accent-2: #6366f1;
+    --i-accent-soft: #eef2ff;
+    --i-good: #15803d;
+    --i-good-soft: #ecfdf5;
+    --i-bad: #b91c1c;
+    --i-bad-soft: #fef2f2;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--i-ink);
+    background: var(--i-bg);
+  }
+  .dir-infra .i-shell { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .dir-infra .i-nav { border-bottom: 1px solid var(--i-border); background: rgba(255,255,255,0.82); backdrop-filter: blur(12px); }
+  .dir-infra .i-nav-inner {
+    max-width: 1240px; margin: 0 auto; padding: 14px 32px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .dir-infra .i-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.015em;
+  }
+  .dir-infra .i-logo-mark {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--i-accent), #818cf8);
+    display: grid; place-items: center; color: white; font-size: 11px; font-weight: 700;
+  }
+  .dir-infra .i-nav-links { display: flex; gap: 28px; font-size: 13px; color: var(--i-sub); }
+  .dir-infra .i-nav-links a { color: inherit; text-decoration: none; }
+  .dir-infra .i-nav-links a:hover { color: var(--i-ink); }
+  .dir-infra .i-nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .dir-infra .i-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    text-decoration: none; font-family: inherit; border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .dir-infra .i-btn-primary {
+    background: var(--i-ink); color: white;
+  }
+  .dir-infra .i-btn-primary:hover { background: #1f2937; }
+  .dir-infra .i-btn-ghost { background: transparent; color: var(--i-ink); border-color: var(--i-border-2); }
+  .dir-infra .i-btn-ghost:hover { background: var(--i-bg-soft); }
+
+  .dir-infra .i-hero {
+    padding: 110px 0 90px;
+    position: relative;
+    background:
+      radial-gradient(700px 400px at 20% 0%, rgba(79,70,229,0.06), transparent 60%),
+      radial-gradient(600px 320px at 80% 30%, rgba(99,102,241,0.04), transparent 65%);
+  }
+  .dir-infra .i-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  @media (max-width: 980px) { .dir-infra .i-hero-grid { grid-template-columns: 1fr; gap: 50px; } }
+  .dir-infra .i-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 5px 5px 5px 14px; border-radius: 999px;
+    background: white; border: 1px solid var(--i-border);
+    font-size: 12px; color: var(--i-sub); font-weight: 500;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02), 0 4px 14px -8px rgba(0,0,0,0.08);
+  }
+  .dir-infra .i-pill .badge {
+    padding: 3px 8px; border-radius: 999px; background: var(--i-accent-soft);
+    color: var(--i-accent); font-size: 11px; font-weight: 600;
+  }
+  .dir-infra .i-pill::after { content: '→'; color: var(--i-dim); }
+  .dir-infra h1.i-headline {
+    font-size: clamp(40px, 5.6vw, 68px);
+    line-height: 1.02; letter-spacing: -0.035em;
+    margin: 22px 0 22px; font-weight: 700;
+    background: linear-gradient(180deg, #0a0a0a 0%, #2c2c34 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .dir-infra h1.i-headline span {
+    background: linear-gradient(135deg, var(--i-accent), #8b5cf6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .dir-infra .i-sub {
+    font-size: 18px; line-height: 1.55; color: var(--i-sub); max-width: 520px;
+  }
+  .dir-infra .i-hero-cta { margin-top: 32px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .dir-infra .i-meta {
+    margin-top: 36px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+    color: var(--i-dim); font-size: 12px;
+  }
+  .dir-infra .i-meta strong { color: var(--i-ink); font-weight: 600; }
+  .dir-infra .i-meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--i-border-2); }
+
+  /* Infra hero card: pipeline diff visualization */
+  .dir-infra .i-card {
+    background: var(--i-surface);
+    border: 1px solid var(--i-border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -25px rgba(15,23,42,0.18), 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .dir-infra .i-card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-bottom: 1px solid var(--i-border);
+    background: linear-gradient(180deg, var(--i-bg-soft), white);
+  }
+  .dir-infra .i-card-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600;
+  }
+  .dir-infra .i-card-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--i-good); box-shadow: 0 0 0 3px rgba(21,128,61,0.15);
+  }
+  .dir-infra .i-card-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--i-dim);
+  }
+  .dir-infra .i-card-body { padding: 18px; }
+  .dir-infra .i-diff-row {
+    display: grid; grid-template-columns: 22px 1fr auto;
+    padding: 10px 12px; border-radius: 6px;
+    font-size: 13px; align-items: center; gap: 12px;
+    border: 1px solid transparent;
+  }
+  .dir-infra .i-diff-row + .i-diff-row { margin-top: 4px; }
+  .dir-infra .i-diff-row .mark {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    text-align: center;
+  }
+  .dir-infra .i-diff-row .name small { display: block; font-size: 11px; color: var(--i-dim); margin-top: 2px; font-weight: 400; }
+  .dir-infra .i-diff-row .amt { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--i-sub); }
+  .dir-infra .i-diff-row.plus  { background: var(--i-good-soft); border-color: rgba(21,128,61,0.18); }
+  .dir-infra .i-diff-row.plus  .mark { color: var(--i-good); }
+  .dir-infra .i-diff-row.minus { background: var(--i-bad-soft); border-color: rgba(185,28,28,0.18); }
+  .dir-infra .i-diff-row.minus .mark { color: var(--i-bad); }
+  .dir-infra .i-diff-row.minus .name { text-decoration: line-through; color: var(--i-dim); }
+  .dir-infra .i-diff-row.flag { background: #fefce8; border-color: rgba(202,138,4,0.2); }
+  .dir-infra .i-diff-row.flag .mark { color: #a16207; }
+  .dir-infra .i-card-foot {
+    padding: 14px 18px; border-top: 1px solid var(--i-border);
+    background: var(--i-bg-soft); display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--i-sub);
+  }
+  .dir-infra .i-card-foot strong { color: var(--i-good); font-weight: 600; }
+
+  .dir-infra .i-logobar {
+    margin-top: 70px; padding-top: 30px; border-top: 1px solid var(--i-border);
+    display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+  }
+  .dir-infra .i-logobar small {
+    font-size: 11px; color: var(--i-dim); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .dir-infra .i-logobar .logos {
+    display: flex; gap: 32px; flex-wrap: wrap; color: var(--i-dim);
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.01em;
+  }
+  .dir-infra .i-logobar .logos span { opacity: 0.7; }
+
+  /* Infra: how it works */
+  .dir-infra .i-section { padding: 100px 0; border-top: 1px solid var(--i-border); }
+  .dir-infra .i-section-head { text-align: center; margin-bottom: 60px; }
+  .dir-infra .i-section-eyebrow {
+    display: inline-flex; padding: 4px 10px; border-radius: 999px;
+    background: var(--i-accent-soft); color: var(--i-accent);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .dir-infra .i-section-head h2 {
+    font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em;
+    margin: 16px 0 14px; font-weight: 700; max-width: 720px; margin-left: auto; margin-right: auto;
+  }
+  .dir-infra .i-section-head p {
+    color: var(--i-sub); font-size: 17px; line-height: 1.55; max-width: 580px; margin: 0 auto;
+  }
+  .dir-infra .i-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  @media (max-width: 900px) { .dir-infra .i-steps { grid-template-columns: 1fr; } }
+  .dir-infra .i-step {
+    border: 1px solid var(--i-border); background: var(--i-surface);
+    border-radius: 14px; padding: 28px; position: relative;
+    transition: border-color .15s, transform .15s;
+  }
+  .dir-infra .i-step:hover { border-color: var(--i-border-2); transform: translateY(-2px); }
+  .dir-infra .i-step-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--i-accent-soft); color: var(--i-accent);
+    display: grid; place-items: center; margin-bottom: 18px;
+  }
+  .dir-infra .i-step-num {
+    position: absolute; top: 22px; right: 22px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--i-dim);
+  }
+  .dir-infra .i-step h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .dir-infra .i-step p { color: var(--i-sub); font-size: 14px; line-height: 1.55; margin: 0; }
+
+  /* Infra comparison */
+  .dir-infra .i-compare {
+    background: white; border: 1px solid var(--i-border); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 10px 40px -20px rgba(15,23,42,0.1);
+  }
+  .dir-infra .i-compare-head, .dir-infra .i-compare-row {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .dir-infra .i-compare-head > div {
+    padding: 18px 22px; border-bottom: 1px solid var(--i-border);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--i-dim);
+    text-transform: uppercase;
+  }
+  .dir-infra .i-compare-head > div:nth-child(3) {
+    background: var(--i-accent-soft); color: var(--i-accent);
+  }
+  .dir-infra .i-compare-row > div {
+    padding: 18px 22px; border-bottom: 1px solid var(--i-border);
+    font-size: 14px; color: var(--i-ink);
+  }
+  .dir-infra .i-compare-row > div:first-child { color: var(--i-sub); }
+  .dir-infra .i-compare-row > div:nth-child(2) { font-family: 'JetBrains Mono', monospace; }
+  .dir-infra .i-compare-row > div:nth-child(3) { font-family: 'JetBrains Mono', monospace; color: var(--i-good); font-weight: 600; }
+  .dir-infra .i-compare-row:last-child > div { border-bottom: 0; }
+  .dir-infra .i-compare-total > div {
+    background: linear-gradient(180deg, #fafafa, #f4f4f5);
+    font-size: 16px; font-weight: 700;
+  }
+  .dir-infra .i-compare-total > div:nth-child(2) { color: var(--i-bad); }
+  .dir-infra .i-compare-total > div:nth-child(3) { background: var(--i-good-soft); color: var(--i-good); }
+
+  /* Infra CTA */
+  .dir-infra .i-cta-section { padding: 100px 0; }
+  .dir-infra .i-cta-card {
+    background: linear-gradient(135deg, #0f0f12, #1c1c22);
+    color: white; border-radius: 24px; padding: 56px 56px;
+    position: relative; overflow: hidden;
+  }
+  .dir-infra .i-cta-card::before {
+    content: ''; position: absolute; top: -30%; right: -10%;
+    width: 60%; height: 160%;
+    background: radial-gradient(circle, rgba(99,102,241,0.25), transparent 60%);
+    pointer-events: none;
+  }
+  .dir-infra .i-cta-card h2 {
+    font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.025em;
+    margin: 0 0 14px; font-weight: 700; max-width: 600px; position: relative;
+  }
+  .dir-infra .i-cta-card p { color: #a1a1aa; font-size: 17px; max-width: 540px; margin: 0 0 30px; line-height: 1.55; position: relative; }
+  .dir-infra .i-cta-card .i-btn { position: relative; }
+  .dir-infra .i-cta-card .i-btn-primary { background: white; color: var(--i-ink); }
+  .dir-infra .i-cta-card .i-btn-ghost { color: white; border-color: rgba(255,255,255,0.2); background: transparent; }
+  .dir-infra .i-cta-card .i-btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .dir-infra .i-footer {
+    padding: 30px 32px; border-top: 1px solid var(--i-border);
+    max-width: 1240px; margin: 0 auto;
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--i-dim); flex-wrap: wrap; gap: 10px;
+  }
+
+
+  /* ===================================================================== */
+  /* DIRECTION 05 — RECEIPT LEDGER                                          */
+  /* ===================================================================== */
+  .dir-ledger {
+    --l-bg: #f5f4f0;
+    --l-paper: #fefdf8;
+    --l-ink: #111111;
+    --l-sub: #4b4b4b;
+    --l-rule: #cfcdc4;
+    --l-rule-2: #a6a59b;
+    --l-red: #b91c1c;
+    --l-green: #166534;
+    --l-yellow: #fef3c7;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--l-bg);
+    color: var(--l-ink);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(0,0,0,0.025) 31px, rgba(0,0,0,0.025) 32px);
+  }
+  .dir-ledger .l-shell { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .dir-ledger .l-nav {
+    border-bottom: 2px solid var(--l-ink); background: var(--l-paper);
+  }
+  .dir-ledger .l-nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 14px 32px;
+    display: flex; align-items: center; gap: 32px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-ledger .l-logo {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .dir-ledger .l-logo::before {
+    content: '▎'; color: var(--l-red); margin-right: 6px;
+  }
+  .dir-ledger .l-nav-links { display: flex; gap: 22px; font-size: 12px; color: var(--l-sub); text-transform: uppercase; letter-spacing: 0.08em; }
+  .dir-ledger .l-nav-links a { color: inherit; text-decoration: none; }
+  .dir-ledger .l-nav-cta { margin-left: auto; }
+  .dir-ledger .l-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; font-size: 12px; font-weight: 600;
+    text-decoration: none; font-family: 'JetBrains Mono', monospace; border: 2px solid var(--l-ink);
+    cursor: pointer; background: var(--l-ink); color: var(--l-paper);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .dir-ledger .l-btn-ghost { background: transparent; color: var(--l-ink); }
+
+  /* Ledger banner */
+  .dir-ledger .l-strip {
+    background: var(--l-ink); color: var(--l-paper);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    padding: 8px 0; text-align: center;
+  }
+  .dir-ledger .l-strip span { color: #fbbf24; }
+
+  /* Ledger hero */
+  .dir-ledger .l-hero { padding: 80px 0 60px; }
+  .dir-ledger .l-doc-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--l-sub);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding-bottom: 14px; border-bottom: 1px dashed var(--l-rule-2);
+    margin-bottom: 36px;
+  }
+  .dir-ledger h1.l-headline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -0.04em;
+    margin: 0 0 28px; font-weight: 600;
+  }
+  .dir-ledger h1.l-headline .strike {
+    text-decoration: line-through; text-decoration-thickness: 4px;
+    text-decoration-color: var(--l-red); color: var(--l-sub);
+  }
+  .dir-ledger h1.l-headline .arrow {
+    color: var(--l-red); display: inline-block; padding: 0 12px;
+  }
+  .dir-ledger h1.l-headline .good {
+    background: var(--l-yellow);
+    padding: 0 10px;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  .dir-ledger .l-sub {
+    font-size: 18px; line-height: 1.55; max-width: 640px; color: var(--l-sub);
+    border-top: 1px solid var(--l-rule); border-bottom: 1px solid var(--l-rule);
+    padding: 18px 0; margin: 0;
+  }
+  .dir-ledger .l-sub strong { color: var(--l-ink); font-weight: 600; }
+  .dir-ledger .l-hero-cta { margin-top: 30px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .dir-ledger .l-notice {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--l-sub);
+  }
+
+  /* Ledger spec sheet */
+  .dir-ledger .l-spec {
+    margin-top: 60px;
+    border: 2px solid var(--l-ink); background: var(--l-paper);
+  }
+  .dir-ledger .l-spec-head {
+    padding: 16px 24px; border-bottom: 2px solid var(--l-ink);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--l-ink); color: var(--l-paper);
+  }
+  .dir-ledger .l-spec-body { padding: 28px 24px; }
+  .dir-ledger .l-line-item {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+    padding: 12px 0; border-bottom: 1px dashed var(--l-rule-2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-ledger .l-line-item .lbl {
+    font-size: 14px;
+    display: inline-flex; align-items: baseline; gap: 8px;
+    flex: 1; min-width: 0;
+  }
+  .dir-ledger .l-line-item .lbl::after {
+    content: ''; flex: 1; border-bottom: 1px dotted var(--l-rule-2);
+    transform: translateY(-3px);
+  }
+  .dir-ledger .l-line-item .qty {
+    font-size: 12px; color: var(--l-sub); padding: 2px 6px;
+    border: 1px solid var(--l-rule-2);
+  }
+  .dir-ledger .l-line-item .amt {
+    font-size: 15px; font-weight: 600; white-space: nowrap;
+  }
+  .dir-ledger .l-line-item.bad .amt { color: var(--l-red); }
+  .dir-ledger .l-line-item.good .amt { color: var(--l-green); }
+  .dir-ledger .l-spec-totals {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    margin: 32px -24px -28px;
+    border-top: 2px solid var(--l-ink);
+  }
+  @media (max-width: 720px) { .dir-ledger .l-spec-totals { grid-template-columns: 1fr; } }
+  .dir-ledger .l-spec-totals > div {
+    padding: 28px 30px; font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-ledger .l-spec-totals > div:first-child {
+    background: var(--l-yellow); border-right: 2px solid var(--l-ink);
+  }
+  .dir-ledger .l-spec-totals small {
+    display: block; font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--l-sub); margin-bottom: 8px;
+  }
+  .dir-ledger .l-spec-totals strong {
+    font-size: 32px; font-weight: 600; letter-spacing: -0.02em; display: block;
+  }
+  .dir-ledger .l-spec-totals .delta {
+    font-size: 12px; color: var(--l-ink); margin-top: 6px; opacity: 0.7;
+  }
+  .dir-ledger .l-spec-totals .bad strong { color: var(--l-red); }
+  .dir-ledger .l-spec-totals .good { background: #d1fae5; }
+  .dir-ledger .l-spec-totals .good strong { color: var(--l-green); }
+
+  /* Ledger process */
+  .dir-ledger .l-section { padding: 90px 0; border-top: 2px solid var(--l-ink); }
+  .dir-ledger .l-section-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--l-red);
+    margin-bottom: 8px;
+  }
+  .dir-ledger h2.l-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.025em; line-height: 1.05;
+    margin: 0 0 50px; font-weight: 600;
+  }
+  .dir-ledger .l-rows {
+    border: 2px solid var(--l-ink); background: var(--l-paper);
+  }
+  .dir-ledger .l-row {
+    display: grid; grid-template-columns: 80px 1fr 1.4fr;
+    padding: 22px 24px; border-bottom: 1px dashed var(--l-rule-2);
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-ledger .l-row:last-child { border-bottom: 0; }
+  .dir-ledger .l-row .step {
+    font-size: 13px; font-weight: 600; color: var(--l-red);
+  }
+  .dir-ledger .l-row h3 {
+    font-size: 18px; font-weight: 600; margin: 0; letter-spacing: -0.01em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dir-ledger .l-row p {
+    margin: 0; font-family: 'Inter', sans-serif; font-size: 14px;
+    color: var(--l-sub); line-height: 1.55;
+  }
+  @media (max-width: 720px) { .dir-ledger .l-row { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* Ledger CTA */
+  .dir-ledger .l-cta { padding: 90px 0; border-top: 2px solid var(--l-ink); text-align: center; }
+  .dir-ledger .l-cta h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(32px, 4.5vw, 56px); letter-spacing: -0.03em; line-height: 1.05;
+    margin: 0 0 18px; font-weight: 600; max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .dir-ledger .l-cta p { font-size: 16px; color: var(--l-sub); max-width: 560px; margin: 0 auto 30px; line-height: 1.55; }
+  .dir-ledger .l-cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .dir-ledger .l-footer {
+    padding: 24px 32px; border-top: 1px dashed var(--l-rule-2);
+    max-width: 1100px; margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--l-sub);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* ============ DECISION PANEL ============ */
+  .decision-fab {
+    position: fixed; bottom: 24px; right: 24px;
+    z-index: 999;
+    display: flex; gap: 8px;
+  }
+  .decision-fab button {
+    border: 0; padding: 12px 18px; border-radius: 999px;
+    background: rgba(11,11,12,0.92); color: #f4f4f5;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13px;
+    cursor: pointer; border: 1px solid #27272a;
+    box-shadow: 0 12px 30px -12px rgba(0,0,0,0.5);
+  }
+  .decision-fab button:hover { background: #1f1f23; }
+  .decision-fab kbd {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    background: #27272a; padding: 2px 5px; border-radius: 3px; margin-left: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="chrome-inner">
+    <div class="chrome-brand">
+      <span class="chrome-brand-mark">PIPECRAWL</span>
+      <span class="chrome-brand-name">Design Direction Lookbook</span>
+    </div>
+    <div class="chrome-divider"></div>
+    <div class="chrome-tabs" id="tabs">
+      <button class="chrome-tab active" data-dir="terminal"><span class="chrome-tab-num">01</span> Operator's Terminal</button>
+      <button class="chrome-tab" data-dir="editorial"><span class="chrome-tab-num">02</span> Editorial Confidence</button>
+      <button class="chrome-tab" data-dir="schematic"><span class="chrome-tab-num">03</span> Schematic / Inspection</button>
+      <button class="chrome-tab" data-dir="infra"><span class="chrome-tab-num">04</span> Quiet Infrastructure</button>
+      <button class="chrome-tab" data-dir="ledger"><span class="chrome-tab-num">05</span> Receipt Ledger</button>
+    </div>
+    <div class="chrome-keys">
+      <span class="chrome-key">←</span>
+      <span class="chrome-key">→</span>
+      <span style="margin-left: 4px;">navigate</span>
+    </div>
+  </div>
+</header>
+
+<div class="stage">
+
+  <!-- ============================================== -->
+  <!-- DIRECTION 01 — OPERATOR'S TERMINAL              -->
+  <!-- ============================================== -->
+  <section class="direction active" id="dir-terminal">
+    <div class="dir-banner">
+      <div class="dir-banner-row">
+        <div class="dir-banner-meta">
+          <span class="dir-banner-num">DIR / 01</span>
+          <span class="dir-banner-title">Operator's Terminal</span>
+          <span class="dir-banner-tag"><span class="dot" style="background:#5eead4;"></span>Confident · Technical · Dense</span>
+        </div>
+        <div class="dir-banner-palette" title="Palette">
+          <span style="background:#0a0e14;"></span>
+          <span style="background:#0f141c;"></span>
+          <span style="background:#5eead4;"></span>
+          <span style="background:#38bdf8;"></span>
+          <span style="background:#f87171;"></span>
+          <span style="background:#e6edf7;"></span>
+        </div>
+      </div>
+      <div class="dir-banner-desc" style="margin-top:8px;">
+        Reads like an operator dashboard the CRO would actually log into. Mono accents, real data textures, status indicators — Linear-meets-Bloomberg. Says: <em>we work in the same surfaces your team works in.</em>
+      </div>
+    </div>
+
+    <div class="dir-terminal">
+      <!-- NAV -->
+      <div class="t-nav">
+        <div class="t-nav-inner">
+          <div class="t-logo">
+            <span class="t-logo-mark"></span>
+            <span>pipecrawl<span style="color:#5eead4;">.</span></span>
+          </div>
+          <div class="t-nav-links">
+            <a href="#">How it works</a>
+            <a href="#">Pricing</a>
+            <a href="#">vs Clari · Gong</a>
+            <a href="#">About</a>
+          </div>
+          <div class="t-nav-cta">
+            <span class="t-status">SYS · ACCEPTING DEPLOYMENTS</span>
+            <a class="t-btn t-btn-ghost" href="#">Talk to founder</a>
+            <a class="t-btn t-btn-primary" href="#">Book a call <span style="opacity:.6;">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <section class="t-hero">
+        <div class="t-shell">
+          <div class="t-hero-grid">
+            <div>
+              <span class="t-eyebrow">DEPLOY · OWN · MAINTAIN</span>
+              <h1 class="t-headline">
+                Get the pipeline truth.<br/>
+                Then <em>own</em> the workflow that delivers it.
+              </h1>
+              <p class="t-sub">
+                We deploy a custom AI pipeline-inspection agent into the tools your team already uses, then hand you the keys. Same forecast confidence Clari and Gong sell — without renting it per seat, forever.
+              </p>
+              <div class="t-hero-cta">
+                <a class="t-btn t-btn-primary" href="#">Book a discovery call</a>
+                <a class="t-btn t-btn-ghost" href="#">See the cost math →</a>
+              </div>
+              <div class="t-trust-row">
+                <span><span style="color:#5eead4;">●</span> One-time deploy</span>
+                <span><span style="color:#5eead4;">●</span> Your data, your infra</span>
+                <span><span style="color:#5eead4;">●</span> Optional retainer</span>
+              </div>
+            </div>
+
+            <!-- Hero panel: pipeline inspection feed -->
+            <div class="t-panel">
+              <div class="t-panel-head">
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <div class="dots"><span></span><span></span><span></span></div>
+                  <span>pipeline_inspection · q3_forecast.csv</span>
+                </div>
+                <span>v.0.42 · synced 2m ago</span>
+              </div>
+              <div class="t-panel-body">
+                <div class="t-line">
+                  <span class="id">001</span>
+                  <span class="deal">Acme Industrial · 480k<small>VP Eng confirmed budget · POC scheduled</small></span>
+                  <span class="amt">$480,000</span>
+                  <span class="t-tag good">● clean</span>
+                </div>
+                <div class="t-line">
+                  <span class="id">002</span>
+                  <span class="deal">Northwind Ops · 220k<small>No multi-thread · single champion silent 14d</small></span>
+                  <span class="amt">$220,000</span>
+                  <span class="t-tag warn">▲ at risk</span>
+                </div>
+                <div class="t-line">
+                  <span class="id">003</span>
+                  <span class="deal">Globex Health · 1.1M<small>Stage moved 3× · close date slipped twice</small></span>
+                  <span class="amt">$1,100,000</span>
+                  <span class="t-tag bad">✕ scrub</span>
+                </div>
+                <div class="t-line">
+                  <span class="id">004</span>
+                  <span class="deal">Initech Cloud · 360k<small>Procurement engaged · security review passed</small></span>
+                  <span class="amt">$360,000</span>
+                  <span class="t-tag good">● clean</span>
+                </div>
+                <div class="t-line">
+                  <span class="id">005</span>
+                  <span class="deal">Stark Retail · 95k<small>Auto-flagged: no multi-stakeholder activity 21d</small></span>
+                  <span class="amt">$95,000</span>
+                  <span class="t-tag warn">▲ at risk</span>
+                </div>
+              </div>
+              <div class="t-panel-foot">
+                <span>Defensible forecast · <strong>$1.06M</strong> of $2.25M reported</span>
+                <span>Export →</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="t-section">
+        <div class="t-shell">
+          <div class="t-section-head">
+            <div>
+              <span class="t-section-eyebrow">// PROCESS</span>
+              <h2 class="t-section-title">Three weeks from kickoff to an inspection agent your team owns.</h2>
+            </div>
+            <a class="t-btn t-btn-ghost" href="#">Full process →</a>
+          </div>
+          <div class="t-steps">
+            <div class="t-step">
+              <div class="t-step-num">01 / DEPLOY</div>
+              <h3>We build it into your stack.</h3>
+              <p>Custom agent wired to your CRM, your data, your definition of a clean deal. Runs in your environment, on your files.</p>
+            </div>
+            <div class="t-step">
+              <div class="t-step-num">02 / OWN</div>
+              <h3>We hand you the keys.</h3>
+              <p>The workflow, prompts, schemas, and runbook are yours. No vendor login. No per-seat license. No expiration date.</p>
+            </div>
+            <div class="t-step">
+              <div class="t-step-num">03 / MAINTAIN</div>
+              <h3>Optional retainer to keep it sharp.</h3>
+              <p>We update the agent as your motion changes — quarterly check-ins, model upgrades, new playbooks. Cancel anytime.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON -->
+      <section class="t-section">
+        <div class="t-shell">
+          <div class="t-section-head">
+            <div>
+              <span class="t-section-eyebrow">// COST_COMPARISON</span>
+              <h2 class="t-section-title">A 50-rep team. The same outcome. A different decade of bills.</h2>
+            </div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--t-muted);">priced 2026 · public list pricing</span>
+          </div>
+          <div class="t-compare">
+            <div class="t-compare-head">
+              <div>line item</div>
+              <div>renting (clari / gong)</div>
+              <div>owning (pipecrawl)</div>
+            </div>
+            <div class="t-compare-row">
+              <div>Per-seat license · 50 reps · year 1</div>
+              <div>$120,000 — $186,000</div>
+              <div>—</div>
+            </div>
+            <div class="t-compare-row">
+              <div>Platform / implementation fee</div>
+              <div>$25,000 — $60,000</div>
+              <div>$28,000 (one-time)</div>
+            </div>
+            <div class="t-compare-row">
+              <div>Year 2 + 3 + 4 renewals</div>
+              <div>$360,000 — $558,000</div>
+              <div>—</div>
+            </div>
+            <div class="t-compare-row">
+              <div>Optional maintenance retainer</div>
+              <div>—</div>
+              <div>$1,500 / mo</div>
+            </div>
+            <div class="t-compare-row t-compare-total">
+              <div>4-year total of ownership</div>
+              <div>$505,000 — $804,000</div>
+              <div>$100,000</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="t-cta">
+        <div class="t-shell">
+          <h2>Book a call. Walk out with the math for your team.</h2>
+          <p>30 minutes. We'll show you the agent running on a sample of your own pipeline, and what your 4-year number actually looks like.</p>
+          <a class="t-btn t-btn-primary" href="#" style="padding:14px 22px;">Book a discovery call →</a>
+        </div>
+      </section>
+
+      <div class="t-footer">
+        <div class="t-footer-inner">
+          <span>© 2026 PIPECRAWL · ALL RIGHTS RESERVED</span>
+          <span>BUILT FOR PIPELINE OWNERS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================== -->
+  <!-- DIRECTION 02 — EDITORIAL CONFIDENCE             -->
+  <!-- ============================================== -->
+  <section class="direction" id="dir-editorial">
+    <div class="dir-banner">
+      <div class="dir-banner-row">
+        <div class="dir-banner-meta">
+          <span class="dir-banner-num">DIR / 02</span>
+          <span class="dir-banner-title">Editorial Confidence</span>
+          <span class="dir-banner-tag"><span class="dot" style="background:#9d2918;"></span>Premium · Considered · Argument-led</span>
+        </div>
+        <div class="dir-banner-palette" title="Palette">
+          <span style="background:#f7f3ec;"></span>
+          <span style="background:#ffffff;"></span>
+          <span style="background:#0e0e0c;"></span>
+          <span style="background:#9d2918;"></span>
+          <span style="background:#4a4945;"></span>
+          <span style="background:#d8d2c4;"></span>
+        </div>
+      </div>
+      <div class="dir-banner-desc" style="margin-top:8px;">
+        A magazine-grade essay an exec might actually read. Fraunces serif headlines, generous whitespace, single quiet accent. Less screen-y, more <em>trusted long-form</em>. Stripe Press / Mercury / Browser Co. lineage.
+      </div>
+    </div>
+
+    <div class="dir-editorial">
+      <!-- NAV -->
+      <div class="e-nav">
+        <div class="e-logo">Pipecrawl<sup>01</sup></div>
+        <div class="e-nav-links">
+          <a href="#">How it works</a>
+          <a href="#">Pricing &amp; comparison</a>
+          <a href="#">The case for ownership</a>
+          <a href="#">About</a>
+        </div>
+        <div class="e-nav-cta">
+          <a class="e-btn e-btn-primary" href="#">Book a call →</a>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <section class="e-hero">
+        <div class="e-shell">
+          <span class="e-kicker">Issue No. 01 · The case for owning your pipeline intelligence</span>
+          <h1 class="e-headline">
+            The forecast you can <em>defend.</em><br/>
+            Without renting it forever.
+          </h1>
+          <p class="e-deck">
+            Pipecrawl deploys a custom AI pipeline-inspection agent into the tools you already use — then hands you the keys. The asset is yours. So is the answer when the board asks why this quarter is real.
+          </p>
+          <div class="e-hero-cta">
+            <a class="e-btn e-btn-primary" href="#">Book a discovery call</a>
+            <a class="e-btn e-btn-ghost" href="#">Read the cost essay</a>
+          </div>
+          <div class="e-meta-row">
+            <div>
+              <small>The model</small>
+              <strong>Deploy & own</strong>
+            </div>
+            <div>
+              <small>The incumbents</small>
+              <strong>Per-seat SaaS</strong>
+            </div>
+            <div>
+              <small>The 4-year delta</small>
+              <strong>≈ $500,000+</strong>
+            </div>
+            <div>
+              <small>The handoff</small>
+              <strong>3 weeks</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARGUMENT -->
+      <section class="e-argument">
+        <div class="e-shell">
+          <div class="e-section-label">Section I · The argument in three parts</div>
+          <h2>Pipeline intelligence is now a workflow you can <em>deploy and keep</em> — not a tool you should keep <em>leasing.</em></h2>
+          <div class="e-cols">
+            <div class="e-col">
+              <span class="e-col-num">i.</span>
+              <h3>The outcome buyers actually pay for is forecast confidence.</h3>
+              <p>Not a dashboard. Not call recording. A defensible answer when the CFO asks which deals are real. Everything else is plumbing built around that one question.</p>
+            </div>
+            <div class="e-col">
+              <span class="e-col-num">ii.</span>
+              <h3>The incumbents charge for the plumbing — forever.</h3>
+              <p>Clari, Gong, BoostUp, Aviso, Agentforce. All per-seat SaaS. The bill goes up as the team grows. The asset evaporates the day you stop paying. A 50-seat program runs $120k–$250k a year, every year.</p>
+            </div>
+            <div class="e-col">
+              <span class="e-col-num">iii.</span>
+              <h3>Now the agent itself is small enough to deploy and own.</h3>
+              <p>What was an enterprise platform two years ago is now a custom workflow Pipecrawl deploys in weeks, hands over, and keeps current on an optional retainer. The math, after that, is not close.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON RECEIPT -->
+      <section class="e-compare-section">
+        <div class="e-shell">
+          <div class="e-section-label">Section II · The four-year invoice, side by side</div>
+          <h2 style="font-family: 'Fraunces', serif; font-size: clamp(28px, 3.5vw, 42px); letter-spacing: -0.02em; line-height: 1.1; font-weight: 500; margin: 0 0 40px;">
+            Same outcome. Same 50-rep team. <em style="font-family:'Instrument Serif',serif; font-style:italic; color: var(--e-accent); font-weight: 400;">Different decade.</em>
+          </h2>
+
+          <div class="e-receipt">
+            <div class="e-receipt-title">Pipeline intelligence · 50 reps · 4 years</div>
+            <div class="e-receipt-sub">Comparison · public list pricing · 2026</div>
+
+            <div class="e-receipt-line">
+              <div class="lbl">Per-seat licenses (year 1)<small>Renting at $200–310 / seat / month</small></div>
+              <div class="amt">$120,000 — $186,000</div>
+            </div>
+            <div class="e-receipt-line">
+              <div class="lbl">Platform &amp; implementation fee<small>One-time, varies by vendor</small></div>
+              <div class="amt">$25,000 — $60,000</div>
+            </div>
+            <div class="e-receipt-line">
+              <div class="lbl">Years 2, 3, 4 renewals<small>Per-seat, often with price increases</small></div>
+              <div class="amt">$360,000 — $558,000</div>
+            </div>
+            <div class="e-receipt-line">
+              <div class="lbl">Pipecrawl one-time deploy<small>Owned workflow, your environment</small></div>
+              <div class="amt">$28,000</div>
+            </div>
+            <div class="e-receipt-line">
+              <div class="lbl">Pipecrawl optional retainer (4 yrs)<small>Cancel anytime</small></div>
+              <div class="amt">$72,000</div>
+            </div>
+
+            <div class="e-receipt-split">
+              <div>
+                <small>4-yr total · renting</small>
+                <strong>$505,000<br/>— $804,000</strong>
+              </div>
+              <div>
+                <small>4-yr total · owning</small>
+                <strong>$100,000</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUOTE -->
+      <section class="e-quote-section">
+        <div class="e-shell">
+          <div class="e-quote">
+            “We didn't need another platform to log into. We needed an answer about the quarter. Pipecrawl built the answer, then handed it to us.”
+          </div>
+          <div class="e-quote-attrib">— SVP Sales · series-c saas · pipeline ~ $45m</div>
+        </div>
+      </section>
+
+      <div class="e-footer">
+        <span>© Pipecrawl 2026 · Pipeline intelligence, owned.</span>
+        <span>hello@pipecrawl.co</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================== -->
+  <!-- DIRECTION 03 — SCHEMATIC / INSPECTION           -->
+  <!-- ============================================== -->
+  <section class="direction" id="dir-schematic">
+    <div class="dir-banner">
+      <div class="dir-banner-row">
+        <div class="dir-banner-meta">
+          <span class="dir-banner-num">DIR / 03</span>
+          <span class="dir-banner-title">Schematic / Inspection</span>
+          <span class="dir-banner-tag"><span class="dot" style="background:#b94517;"></span>Grounded · Mechanical · Honest</span>
+        </div>
+        <div class="dir-banner-palette" title="Palette">
+          <span style="background:#f1ede3;"></span>
+          <span style="background:#fbf9f3;"></span>
+          <span style="background:#0d1117;"></span>
+          <span style="background:#b94517;"></span>
+          <span style="background:#0c4a6e;"></span>
+          <span style="background:#92400e;"></span>
+        </div>
+      </div>
+      <div class="dir-banner-desc" style="margin-top:8px;">
+        Leans into the inspection metaphor, restrained. Engineering paper, schematic illustration of pipe / joints / valves, stamped specs and revision marks. Says: <em>this is real instrumentation, not vapor.</em>
+      </div>
+    </div>
+
+    <div class="dir-schematic">
+      <div class="s-nav">
+        <div class="s-nav-inner">
+          <div class="s-logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="1" y="1" width="26" height="26" stroke="#0d1117" stroke-width="1.6"/><path d="M5 14 L14 14 L14 22 L23 22" stroke="#b94517" stroke-width="2" fill="none"/><circle cx="14" cy="14" r="2" fill="#0d1117"/><circle cx="23" cy="22" r="2" fill="#0d1117"/></svg>
+            <span>PIPECRAWL</span>
+            <span class="s-spec">REV / 1.0 · 2026</span>
+          </div>
+          <div class="s-nav-links">
+            <a href="#">Inspection</a>
+            <a href="#">Cost spec</a>
+            <a href="#">vs Incumbents</a>
+            <a href="#">About</a>
+          </div>
+          <a class="s-btn s-btn-primary" href="#">Book a call →</a>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <section class="s-hero">
+        <div class="s-shell">
+          <span class="s-hero-stamp">SPEC · A-01 · INSPECTION INSTRUMENT</span>
+          <div class="s-hero-grid">
+            <div>
+              <h1 class="s-headline">
+                Inspect every deal. <br/>
+                <u>Own</u> the instrument.
+              </h1>
+              <p class="s-sub">
+                A custom AI pipeline-inspection agent, deployed into your stack and handed over. Run it on your files, your CRM, your forecast. Run it forever. No per-seat lease.
+              </p>
+              <div class="s-hero-cta">
+                <a class="s-btn s-btn-primary" href="#">Book a discovery call</a>
+                <a class="s-btn" href="#">See the cost spec</a>
+              </div>
+              <div class="s-spec-row">
+                <span>DEPLOY · 3 WKS</span>
+                <span>OWN · INDEFINITE</span>
+                <span>RETAIN · OPTIONAL</span>
+              </div>
+            </div>
+
+            <!-- Blueprint -->
+            <div class="s-blueprint">
+              <div class="s-blueprint-head">
+                <div>
+                  <strong>PIPELINE INSPECTION · CROSS SECTION</strong>
+                  <span style="display:block; margin-top:2px;">SHEET 01 OF 04 · SCALE 1:1</span>
+                </div>
+                <div>REV B · 2026.06</div>
+              </div>
+              <svg viewBox="0 0 540 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#92897a" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <!-- Pipe outline -->
+                <rect x="30" y="110" width="480" height="60" stroke="#0d1117" stroke-width="2" fill="#fbf9f3"/>
+                <rect x="30" y="120" width="480" height="40" fill="url(#hatch)" opacity="0.5"/>
+                <!-- Inspection segments -->
+                <line x1="120" y1="110" x2="120" y2="170" stroke="#0d1117" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <line x1="240" y1="110" x2="240" y2="170" stroke="#0d1117" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <line x1="360" y1="110" x2="360" y2="170" stroke="#0d1117" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <!-- Crawler -->
+                <g>
+                  <rect x="200" y="125" width="56" height="30" rx="2" stroke="#0d1117" stroke-width="2" fill="#b94517"/>
+                  <circle cx="212" cy="155" r="5" stroke="#0d1117" stroke-width="2" fill="#fbf9f3"/>
+                  <circle cx="244" cy="155" r="5" stroke="#0d1117" stroke-width="2" fill="#fbf9f3"/>
+                  <circle cx="228" cy="140" r="3" fill="#fbf9f3"/>
+                  <line x1="228" y1="140" x2="228" y2="115" stroke="#b94517" stroke-width="1.5"/>
+                </g>
+                <!-- Labels and callouts -->
+                <line x1="60" y1="80" x2="60" y2="110" stroke="#0c4a6e" stroke-width="1"/>
+                <text x="60" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">STAGE 1</text>
+                <text x="60" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">QUALIFY</text>
+
+                <line x1="180" y1="80" x2="180" y2="110" stroke="#0c4a6e" stroke-width="1"/>
+                <text x="180" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">STAGE 2</text>
+                <text x="180" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">PROPOSAL</text>
+
+                <line x1="300" y1="80" x2="300" y2="110" stroke="#0c4a6e" stroke-width="1"/>
+                <text x="300" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">STAGE 3</text>
+                <text x="300" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">NEGOTIATE</text>
+
+                <line x1="420" y1="80" x2="420" y2="110" stroke="#0c4a6e" stroke-width="1"/>
+                <text x="420" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">STAGE 4</text>
+                <text x="420" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0c4a6e">CLOSE</text>
+
+                <!-- Callout for crawler -->
+                <line x1="228" y1="115" x2="228" y2="40" stroke="#b94517" stroke-width="1.2"/>
+                <circle cx="228" cy="40" r="3" fill="#b94517"/>
+                <line x1="228" y1="40" x2="280" y2="40" stroke="#b94517" stroke-width="1.2"/>
+                <text x="284" y="36" font-family="JetBrains Mono, monospace" font-size="10" fill="#b94517" font-weight="600">INSPECTION AGENT</text>
+                <text x="284" y="48" font-family="JetBrains Mono, monospace" font-size="9" fill="#92897a">PART · AI-01 · CUSTOM</text>
+
+                <!-- Issues -->
+                <circle cx="380" cy="140" r="14" stroke="#b94517" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/>
+                <text x="380" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#b94517">!</text>
+                <line x1="394" y1="140" x2="470" y2="200" stroke="#b94517" stroke-width="1"/>
+                <text x="478" y="204" font-family="JetBrains Mono, monospace" font-size="9" fill="#b94517">SLIP DETECTED</text>
+
+                <!-- Scale ruler -->
+                <line x1="30" y1="210" x2="510" y2="210" stroke="#0d1117" stroke-width="1"/>
+                <g font-family="JetBrains Mono, monospace" font-size="8" fill="#92897a">
+                  <line x1="30" y1="210" x2="30" y2="218" stroke="#0d1117"/>
+                  <text x="30" y="232" text-anchor="middle">Q1</text>
+                  <line x1="150" y1="210" x2="150" y2="218" stroke="#0d1117"/>
+                  <text x="150" y="232" text-anchor="middle">Q2</text>
+                  <line x1="270" y1="210" x2="270" y2="218" stroke="#0d1117"/>
+                  <text x="270" y="232" text-anchor="middle">Q3</text>
+                  <line x1="390" y1="210" x2="390" y2="218" stroke="#0d1117"/>
+                  <text x="390" y="232" text-anchor="middle">Q4</text>
+                  <line x1="510" y1="210" x2="510" y2="218" stroke="#0d1117"/>
+                  <text x="510" y="232" text-anchor="middle">FY</text>
+                </g>
+              </svg>
+              <div class="s-blueprint-foot">
+                <div>STAGES <strong>04</strong></div>
+                <div>DEALS INSPECTED <strong>1,284</strong></div>
+                <div>SLIPS DETECTED <strong>37</strong></div>
+                <div>FORECAST DELTA <strong>−$2.4M</strong></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="s-section">
+        <div class="s-shell">
+          <div class="s-section-head">
+            <div>
+              <div class="s-section-label">SHEET 02 · ASSEMBLY SEQUENCE</div>
+              <h2 class="s-section-title">From kickoff to a workflow you own.</h2>
+            </div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--s-sub); letter-spacing: 0.1em; text-transform: uppercase;">PROCEDURE · A-02</span>
+          </div>
+          <div class="s-process">
+            <div class="s-process-step">
+              <span class="s-process-num">01</span>
+              <span class="stamp">DEPLOY</span>
+              <h3>Scope &amp; build</h3>
+              <p>Two-week build sprint. We integrate the agent into your CRM, your data warehouse, your call data — whatever defines a clean deal for your team.</p>
+            </div>
+            <div class="s-process-step">
+              <span class="s-process-num">02</span>
+              <span class="stamp">OWN</span>
+              <h3>Handover &amp; ownership</h3>
+              <p>Workflow, prompts, schemas, and operator runbook are transferred. You hold the keys. There is no Pipecrawl login for your reps to lose access to.</p>
+            </div>
+            <div class="s-process-step">
+              <span class="s-process-num">03</span>
+              <span class="stamp">RETAIN</span>
+              <h3>Quarterly tune-ups</h3>
+              <p>Optional retainer keeps the agent current as your motion changes — new models, new playbooks, new stages. Drop it anytime; the workflow keeps running.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON -->
+      <section class="s-section">
+        <div class="s-shell">
+          <div class="s-section-head">
+            <div>
+              <div class="s-section-label">SHEET 03 · COST BILL OF MATERIALS</div>
+              <h2 class="s-section-title">50 reps · 4 years · two bills.</h2>
+            </div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--s-sub); letter-spacing: 0.1em; text-transform: uppercase;">PUBLIC LIST · 2026</span>
+          </div>
+          <div class="s-compare">
+            <div class="s-compare-row head">
+              <div>Line Item</div>
+              <div>Renting · Clari / Gong</div>
+              <div>Owning · Pipecrawl</div>
+            </div>
+            <div class="s-compare-row">
+              <div>Per-seat license (Y1)</div>
+              <div>$120,000 — $186,000</div>
+              <div>—</div>
+            </div>
+            <div class="s-compare-row">
+              <div>Platform / implementation</div>
+              <div>$25,000 — $60,000</div>
+              <div>$28,000</div>
+            </div>
+            <div class="s-compare-row">
+              <div>Y2 + Y3 + Y4 renewals</div>
+              <div>$360,000 — $558,000</div>
+              <div>—</div>
+            </div>
+            <div class="s-compare-row">
+              <div>Optional 4-yr retainer</div>
+              <div>—</div>
+              <div>$72,000</div>
+            </div>
+            <div class="s-compare-row total">
+              <div>4-YR TOTAL</div>
+              <div>$505K — $804K</div>
+              <div>$100K</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="s-cta">
+        <div class="s-cta-inner">
+          <div>
+            <h2>Book a 30-min inspection. Walk out with the spec for your pipeline.</h2>
+            <p>We'll run the agent on a sample of your real deals and show you what an owned workflow looks like — with your team's numbers, not a slide.</p>
+          </div>
+          <div class="s-cta-actions">
+            <a class="s-btn" href="#">Book a call →</a>
+            <a class="s-btn s-btn-ghost" href="#">Email Vishal</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="s-footer">
+        <span>© PIPECRAWL · 2026 · DRAWING NO. PC-001</span>
+        <span>SIGNED · V.PATEL · SHEET 04 / 04</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================== -->
+  <!-- DIRECTION 04 — QUIET INFRASTRUCTURE             -->
+  <!-- ============================================== -->
+  <section class="direction" id="dir-infra">
+    <div class="dir-banner">
+      <div class="dir-banner-row">
+        <div class="dir-banner-meta">
+          <span class="dir-banner-num">DIR / 04</span>
+          <span class="dir-banner-title">Quiet Infrastructure</span>
+          <span class="dir-banner-tag"><span class="dot" style="background:#4f46e5;"></span>Modern · Clean · Premium B2B</span>
+        </div>
+        <div class="dir-banner-palette" title="Palette">
+          <span style="background:#ffffff;"></span>
+          <span style="background:#fafafa;"></span>
+          <span style="background:#0a0a0a;"></span>
+          <span style="background:#4f46e5;"></span>
+          <span style="background:#eef2ff;"></span>
+          <span style="background:#15803d;"></span>
+        </div>
+      </div>
+      <div class="dir-banner-desc" style="margin-top:8px;">
+        Vercel / Cloudflare / Linear-light DNA. Crisp light surface, subtle indigo accent, soft gradient halos, structured product card showing real signal. <em>Quietly expensive</em> — the look of established B2B infra.
+      </div>
+    </div>
+
+    <div class="dir-infra">
+      <!-- NAV -->
+      <div class="i-nav">
+        <div class="i-nav-inner">
+          <div class="i-logo">
+            <span class="i-logo-mark">P</span>
+            <span>Pipecrawl</span>
+          </div>
+          <div class="i-nav-links">
+            <a href="#">How it works</a>
+            <a href="#">Pricing</a>
+            <a href="#">vs Clari · Gong</a>
+            <a href="#">FAQ</a>
+            <a href="#">About</a>
+          </div>
+          <div class="i-nav-cta">
+            <a class="i-btn i-btn-ghost" href="#">Sign in</a>
+            <a class="i-btn i-btn-primary" href="#">Book a call →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <section class="i-hero">
+        <div class="i-shell">
+          <div class="i-hero-grid">
+            <div>
+              <span class="i-pill"><span class="badge">New</span>Now deploying for Series B–D revenue orgs</span>
+              <h1 class="i-headline">
+                The pipeline truth Clari sells.<br/>
+                <span>Without the per-seat lease.</span>
+              </h1>
+              <p class="i-sub">
+                Pipecrawl deploys a custom AI inspection agent into your CRM, your data, your forecast — then hands you ownership. One-time engagement. Optional retainer. Forever-yours.
+              </p>
+              <div class="i-hero-cta">
+                <a class="i-btn i-btn-primary" href="#">Book a discovery call</a>
+                <a class="i-btn i-btn-ghost" href="#">See the math →</a>
+              </div>
+              <div class="i-meta">
+                <span><strong>3-week</strong> deploy</span>
+                <span class="i-meta-dot"></span>
+                <span><strong>$28k</strong> one-time</span>
+                <span class="i-meta-dot"></span>
+                <span><strong>$1.5k / mo</strong> optional retainer</span>
+              </div>
+            </div>
+
+            <!-- Visual card -->
+            <div class="i-card">
+              <div class="i-card-head">
+                <div class="i-card-title">
+                  <span class="dot"></span>
+                  Pipeline scrub · Q3 forecast
+                </div>
+                <div class="i-card-meta">last run · 2 min ago</div>
+              </div>
+              <div class="i-card-body">
+                <div class="i-diff-row plus">
+                  <span class="mark">+</span>
+                  <span class="name">Acme Industrial — $480k<small>Multi-thread confirmed · POC scheduled</small></span>
+                  <span class="amt">CLEAN</span>
+                </div>
+                <div class="i-diff-row plus">
+                  <span class="mark">+</span>
+                  <span class="name">Initech Cloud — $360k<small>Procurement engaged · security passed</small></span>
+                  <span class="amt">CLEAN</span>
+                </div>
+                <div class="i-diff-row flag">
+                  <span class="mark">⚠</span>
+                  <span class="name">Northwind Ops — $220k<small>Single champion silent 14 days</small></span>
+                  <span class="amt">REVIEW</span>
+                </div>
+                <div class="i-diff-row minus">
+                  <span class="mark">−</span>
+                  <span class="name">Globex Health — $1,100,000<small>Stage moved 3× · close slipped twice</small></span>
+                  <span class="amt">SCRUB</span>
+                </div>
+                <div class="i-diff-row flag">
+                  <span class="mark">⚠</span>
+                  <span class="name">Stark Retail — $95k<small>No multi-stakeholder activity 21 days</small></span>
+                  <span class="amt">REVIEW</span>
+                </div>
+              </div>
+              <div class="i-card-foot">
+                <span>Reported $2.25M → defensible <strong>$1.06M</strong></span>
+                <span>Export · Slack · Email</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="i-logobar">
+            <small>Built for revenue orgs running on</small>
+            <div class="logos">
+              <span>Salesforce</span>
+              <span>HubSpot</span>
+              <span>Snowflake</span>
+              <span>Gong (data)</span>
+              <span>Slack</span>
+              <span>Notion</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="i-section" style="background: var(--i-bg-soft);">
+        <div class="i-shell">
+          <div class="i-section-head">
+            <span class="i-section-eyebrow">How it works</span>
+            <h2>Three weeks. Then it's yours.</h2>
+            <p>No platform login. No per-seat license. No expiration date. We deploy the workflow, hand you the keys, and stay on call if you want us to.</p>
+          </div>
+          <div class="i-steps">
+            <div class="i-step">
+              <div class="i-step-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6"/></svg>
+              </div>
+              <span class="i-step-num">01</span>
+              <h3>Deploy into your stack</h3>
+              <p>Custom AI inspection agent wired to your CRM, your data warehouse, and your definition of a clean deal. Runs in your environment.</p>
+            </div>
+            <div class="i-step">
+              <div class="i-step-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-2-2H10l-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="m9 14 2 2 4-4"/></svg>
+              </div>
+              <span class="i-step-num">02</span>
+              <h3>You take ownership</h3>
+              <p>Prompts, schemas, integration code, and the operator runbook all transfer to you. The workflow keeps running when our retainer stops.</p>
+            </div>
+            <div class="i-step">
+              <div class="i-step-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <span class="i-step-num">03</span>
+              <h3>Stay current (optional)</h3>
+              <p>Light retainer keeps the agent sharp as your motion changes — model updates, new playbooks, quarterly check-ins. Cancel anytime.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON -->
+      <section class="i-section">
+        <div class="i-shell">
+          <div class="i-section-head">
+            <span class="i-section-eyebrow">The cost math</span>
+            <h2>50 reps. 4 years. The honest version.</h2>
+            <p>Public list pricing. No marketing math. Same outcome — pipeline truth and forecast confidence — two very different bills.</p>
+          </div>
+          <div class="i-compare">
+            <div class="i-compare-head">
+              <div>Line item</div>
+              <div>Renting (Clari / Gong)</div>
+              <div>Owning (Pipecrawl)</div>
+            </div>
+            <div class="i-compare-row">
+              <div>Per-seat license · year 1</div>
+              <div>$120,000 — $186,000</div>
+              <div>—</div>
+            </div>
+            <div class="i-compare-row">
+              <div>Platform / implementation fee</div>
+              <div>$25,000 — $60,000</div>
+              <div>$28,000</div>
+            </div>
+            <div class="i-compare-row">
+              <div>Years 2 + 3 + 4 renewals</div>
+              <div>$360,000 — $558,000</div>
+              <div>—</div>
+            </div>
+            <div class="i-compare-row">
+              <div>Optional retainer · 4 years</div>
+              <div>—</div>
+              <div>$72,000</div>
+            </div>
+            <div class="i-compare-row i-compare-total">
+              <div>4-year total of ownership</div>
+              <div>$505,000 — $804,000</div>
+              <div>$100,000</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="i-cta-section">
+        <div class="i-shell">
+          <div class="i-cta-card">
+            <h2>Stop renting your pipeline truth.</h2>
+            <p>30-minute call. We'll show you the agent running on a sample of your own deals — and what 4 years of owning it looks like next to 4 years of renewals.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a class="i-btn i-btn-primary" href="#">Book a discovery call</a>
+              <a class="i-btn i-btn-ghost" href="#">See pricing in detail</a>
+            </div>
+          </div>
+        </div>
+        <div class="i-footer">
+          <span>© 2026 Pipecrawl, Inc. · Pipeline intelligence, owned.</span>
+          <span>hello@pipecrawl.co · Privacy · Terms</span>
+        </div>
+      </section>
+    </div>
+  </section>
+
+
+  <!-- ============================================== -->
+  <!-- DIRECTION 05 — RECEIPT LEDGER                   -->
+  <!-- ============================================== -->
+  <section class="direction" id="dir-ledger">
+    <div class="dir-banner">
+      <div class="dir-banner-row">
+        <div class="dir-banner-meta">
+          <span class="dir-banner-num">DIR / 05</span>
+          <span class="dir-banner-title">Receipt Ledger</span>
+          <span class="dir-banner-tag"><span class="dot" style="background:#b91c1c;"></span>Honest · Tabular · Unfluffed</span>
+        </div>
+        <div class="dir-banner-palette" title="Palette">
+          <span style="background:#f5f4f0;"></span>
+          <span style="background:#fefdf8;"></span>
+          <span style="background:#111111;"></span>
+          <span style="background:#b91c1c;"></span>
+          <span style="background:#166534;"></span>
+          <span style="background:#fef3c7;"></span>
+        </div>
+      </div>
+      <div class="dir-banner-desc" style="margin-top:8px;">
+        Truth-by-tabulation. The whole homepage reads like a sworn receipt — monospace numbers, dotted leaders, stamped totals. Argument is made by <em>showing the bill</em>. Pairs hardest with the wedge.
+      </div>
+    </div>
+
+    <div class="dir-ledger">
+      <div class="l-strip">SHIPPING NOTICE · <span>OWN YOUR PIPELINE WORKFLOW</span> · DEPLOYED &amp; HANDED OVER · NO PER-SEAT LEASE</div>
+
+      <div class="l-nav">
+        <div class="l-nav-inner">
+          <div class="l-logo">PIPECRAWL</div>
+          <div class="l-nav-links">
+            <a href="#">How it works</a>
+            <a href="#">Pricing</a>
+            <a href="#">vs Incumbents</a>
+            <a href="#">FAQ</a>
+          </div>
+          <a class="l-btn l-nav-cta" href="#">Book a call →</a>
+        </div>
+      </div>
+
+      <section class="l-hero">
+        <div class="l-shell">
+          <div class="l-doc-meta">
+            <span>FORM · PC-100 · COMPARATIVE INVOICE</span>
+            <span>REV 1.0 · 2026.06</span>
+          </div>
+          <h1 class="l-headline">
+            <span class="strike">$120,000/yr</span>
+            <span class="arrow">→</span>
+            <span class="good">$35,000.<br/>once.</span>
+          </h1>
+          <p class="l-sub">
+            Same pipeline truth. <strong>Different model.</strong> We deploy a custom AI inspection agent into the tools your team already uses, then hand you the workflow. You own the asset. Forever.
+          </p>
+          <div class="l-hero-cta">
+            <a class="l-btn" href="#">Book a 30-min call →</a>
+            <a class="l-btn l-btn-ghost" href="#">See the receipt</a>
+            <span class="l-notice">No demo theater. We run it on your data.</span>
+          </div>
+
+          <!-- SPEC SHEET -->
+          <div class="l-spec">
+            <div class="l-spec-head">
+              <span>STATEMENT · 50 REPS · 4 YEARS · PIPELINE INTELLIGENCE</span>
+              <span>PUBLIC LIST · 2026</span>
+            </div>
+            <div class="l-spec-body">
+              <div class="l-line-item bad">
+                <span class="lbl">Clari / Gong · per-seat license · Y1</span>
+                <span class="qty">50 × $200–310/mo</span>
+                <span class="amt">$120,000 — $186,000</span>
+              </div>
+              <div class="l-line-item bad">
+                <span class="lbl">Clari / Gong · platform &amp; implementation</span>
+                <span class="qty">one-time</span>
+                <span class="amt">$25,000 — $60,000</span>
+              </div>
+              <div class="l-line-item bad">
+                <span class="lbl">Clari / Gong · Y2 + Y3 + Y4 renewals</span>
+                <span class="qty">recurring</span>
+                <span class="amt">$360,000 — $558,000</span>
+              </div>
+              <div class="l-line-item good">
+                <span class="lbl">Pipecrawl · custom agent deploy</span>
+                <span class="qty">one-time</span>
+                <span class="amt">$28,000</span>
+              </div>
+              <div class="l-line-item good">
+                <span class="lbl">Pipecrawl · optional retainer · 4 years</span>
+                <span class="qty">$1,500/mo</span>
+                <span class="amt">$72,000</span>
+              </div>
+
+              <div class="l-spec-totals">
+                <div class="bad">
+                  <small>4-YR TOTAL · renting</small>
+                  <strong>$505,000<br/>– $804,000</strong>
+                  <div class="delta">recurring, escalates per seat</div>
+                </div>
+                <div class="good">
+                  <small>4-YR TOTAL · owning</small>
+                  <strong>$100,000</strong>
+                  <div class="delta">one-time + cancellable retainer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="l-section">
+        <div class="l-shell">
+          <div class="l-section-num">PART II · PROCEDURE</div>
+          <h2 class="l-section-title">3 line items. Then the asset is yours.</h2>
+          <div class="l-rows">
+            <div class="l-row">
+              <span class="step">L-01</span>
+              <h3>DEPLOY</h3>
+              <p>Custom AI inspection agent wired to your CRM, your data warehouse, your forecast files. Two-week build sprint. We document everything as we go.</p>
+            </div>
+            <div class="l-row">
+              <span class="step">L-02</span>
+              <h3>OWN</h3>
+              <p>Workflow, prompts, schemas, integration code, operator runbook — all transferred. No Pipecrawl login. No per-seat license. Workflow runs without us.</p>
+            </div>
+            <div class="l-row">
+              <span class="step">L-03</span>
+              <h3>RETAIN (optional)</h3>
+              <p>Quarterly tune-ups, model upgrades, new playbooks as your motion shifts. $1,500/mo. Cancel anytime; the workflow keeps shipping.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="l-cta">
+        <div class="l-shell">
+          <h2>Bring your pipeline. Walk out with your number.</h2>
+          <p>30 minutes. We run the agent on a sample of your real deals and price the engagement against your current incumbent contract — line by line.</p>
+          <div class="l-cta-actions">
+            <a class="l-btn" href="#">Book a discovery call →</a>
+            <a class="l-btn l-btn-ghost" href="#">Email Vishal directly</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="l-footer">
+        <span>© PIPECRAWL · 2026 · STATEMENT NO. PC-100</span>
+        <span>SIGNED · V.PATEL · PG 1 OF 1</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="decision-fab">
+  <button id="prev">← Prev</button>
+  <button id="next">Next →</button>
+</div>
+
+<script>
+  const directions = ['terminal','editorial','schematic','infra','ledger'];
+  let idx = 0;
+
+  const tabs = document.querySelectorAll('.chrome-tab');
+  const sections = document.querySelectorAll('.direction');
+
+  function show(i) {
+    idx = (i + directions.length) % directions.length;
+    const name = directions[idx];
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.dir === name));
+    sections.forEach(s => s.classList.toggle('active', s.id === 'dir-' + name));
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    history.replaceState(null, '', '#' + name);
+  }
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(directions.indexOf(t.dataset.dir))));
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea')) return;
+    if (e.key === 'ArrowRight') show(idx + 1);
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (/^[1-5]$/.test(e.key)) show(parseInt(e.key,10) - 1);
+  });
+
+  // Hash routing
+  const hash = location.hash.replace('#','');
+  if (directions.includes(hash)) show(directions.indexOf(hash));
+</script>
+
+</body>
+</html>
